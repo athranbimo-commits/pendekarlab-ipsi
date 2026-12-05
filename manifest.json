@@ -1,0 +1,28 @@
+{
+  "name": "PendekarLab IPSI — Pencak Silat AI & Program Latihan",
+  "short_name": "PendekarLab",
+  "description": "Aplikasi program latihan kejuaraan Pencak Silat, Pelatih AI interaktif, dan Direktori IPSI.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "id": "./index.html",
+  "display": "standalone",
+  "background_color": "#0b0d12",
+  "theme_color": "#b91c1c",
+  "lang": "id",
+  "categories": ["sports", "education", "health"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./assets/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

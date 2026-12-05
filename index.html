@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PendekarLab IPSI — Program Latihan & Pelatih AI Pencak Silat</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="./assets/pwa-icon-192.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./assets/pwa-icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="nusantara-bg" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-emblem" id="ipsi-logo-header">
+        <img src="./assets/logo-ipsi-256.png" alt="Logo Resmi IPSI" loading="eager" fetchpriority="high" onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='https://upload.wikimedia.org/wikipedia/commons/3/35/LogoIPSI_%281%29.png';}else{this.style.display='none';}" style="width:100%; height:100%; object-fit:contain; border-radius:50%; background:rgba(255,255,255,0.92); padding:3px;" />
+      </div>
+      <div>
+        <div class="brand-title">PENDEKAR<span>LAB</span></div>
+        <div class="brand-subtitle">Sistem Kepelatihan & AI Pencak Silat • IPSI</div>
+      </div>
+    </div>
+
+    <div class="primary-nav-controls">
+      <details class="main-menu" id="main-menu">
+        <summary class="main-menu-toggle btn btn-ghost btn-sm" aria-label="Buka menu utama">
+          <span aria-hidden="true">☰</span> Menu
+        </summary>
+        <nav class="nav-tabs" role="tablist" aria-label="Menu Utama">
+          <button class="nav-tab active" data-tab="planner" role="tab" aria-selected="true">
+            <span class="tab-icon">🥋</span> Program & Jadwal
+          </button>
+          <button class="nav-tab" data-tab="categories" role="tab" aria-selected="false">
+            <span class="tab-icon">⚔️</span> 5 Kategori IPSI
+          </button>
+          <button class="nav-tab" data-tab="ai-coach" role="tab" aria-selected="false">
+            <span class="tab-icon">🧠</span> Pelatih AI Silat
+          </button>
+          <button class="nav-tab" data-tab="legends" role="tab" aria-selected="false">
+            <span class="tab-icon">🏆</span> Tokoh Inspirasi
+          </button>
+          <button class="nav-tab" data-tab="ipsi" role="tab" aria-selected="false">
+            <span class="tab-icon">🏛️</span> Sejarah & Perguruan IPSI
+          </button>
+        </nav>
+      </details>
+      <button
+        type="button"
+        id="btn-toggle-hero"
+        class="btn btn-ghost btn-sm hero-toggle-btn"
+        aria-controls="hero-banner"
+        aria-expanded="true"
+        title="Sembunyikan ringkasan program"
+      >
+        Sembunyikan ringkasan
+      </button>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="offline-badge" class="badge badge-emerald" title="Status Koneksi">● Siap Offline</span>
+      <button id="btn-install-app" class="btn btn-ghost btn-sm pwa-install-btn" type="button" hidden>
+        📲 Pasang Aplikasi
+      </button>
+      <button id="btn-profile" class="btn btn-ghost btn-sm" title="Atur Username & Profil Pesilat">
+        <span id="topbar-avatar-wrap">👤</span> <span id="topbar-username">Atur Username</span>
+      </button>
+      <button id="btn-print" class="btn btn-ghost btn-sm" title="Cetak atau Simpan PDF Jadwal">
+        🖨️ Cetak
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero / Status Banner -->
+    <section class="hero-banner" id="hero-banner">
+      <div class="hero-content">
+        <div class="ipsi-pill">PERSAUDARAAN • PRESTASI • BUDAYA NUSANTARA</div>
+        <h1 id="hero-title">Persiapan Kejuaraan Pencak Silat</h1>
+        <p id="hero-desc">
+          Susun periodisasi latihan terukur untuk kategori Tanding, Seni Tunggal, Seni Ganda, Beregu, dan Solo Kreatif dengan pendampingan Pelatih AI.
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-label">Hitung Mundur Lomba</span>
+          <strong class="stat-value" id="stat-countdown">Belum diatur</strong>
+          <span class="stat-sub" id="stat-phase">Fase Persiapan</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Kategori Aktif</span>
+          <strong class="stat-value" id="stat-category">Tanding</strong>
+          <span class="stat-sub" id="stat-level">Tingkat Dewasa / Prestasi</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Progres Latihan</span>
+          <strong class="stat-value" id="stat-progress">0%</strong>
+          <span class="stat-sub" id="stat-completed">0 / 0 sesi selesai</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: PROGRAM & JADWAL LATIHAN -->
+    <section id="tab-planner" class="tab-panel active">
+      <div class="planner-grid">
+        <!-- Form Konfigurasi Program -->
+        <aside class="card config-card">
+          <div class="card-header">
+            <h2>⚙️ Konfigurasi Program</h2>
+            <span class="badge badge-gold">Bisa Diatur</span>
+          </div>
+          <form id="program-form" class="form-stack">
+            <div class="form-group">
+              <label for="input-event">Nama Lomba (Opsional)</label>
+              <input type="text" id="input-event" placeholder="Isi jika lomba sudah ditentukan" />
+            </div>
+
+            <div class="form-group">
+              <label for="input-date">Tanggal Lomba (Opsional)</label>
+              <input type="date" id="input-date" aria-describedby="event-date-help" />
+              <small id="event-date-help" class="form-help">Hitung mundur dan fase periodisasi baru aktif setelah tanggal lomba diisi.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="input-training-start">Mulai Program Latihan</label>
+              <input type="date" id="input-training-start" required />
+            </div>
+
+            <div class="form-group">
+              <label for="input-category">Nomor / Kategori Pertandingan</label>
+              <select id="input-category">
+                <option value="tanding">Fighter / Tanding (Laga)</option>
+                <option value="tunggal">Seni Tunggal Baku</option>
+                <option value="ganda">Seni Ganda</option>
+                <option value="beregu">Seni Beregu</option>
+                <option value="solo_kreatif">Solo Kreatif</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input-level">Kelompok / Tingkat</label>
+                <select id="input-level">
+                  <option value="remaja">Remaja / Pelajar</option>
+                  <option value="dewasa" selected>Dewasa / Prestasi</option>
+                  <option value="pemula">Usia Dini / Pemula</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Hari Latihan</label>
+                <span class="form-help">Pilih hari latihan; hari lain otomatis menjadi hari istirahat.</span>
+              </div>
+            </div>
+
+            <div class="weekday-picker" role="group" aria-label="Pilih hari latihan">
+              <label><input type="checkbox" name="training-day" value="1" /> Sen</label>
+              <label><input type="checkbox" name="training-day" value="2" /> Sel</label>
+              <label><input type="checkbox" name="training-day" value="3" /> Rab</label>
+              <label><input type="checkbox" name="training-day" value="4" /> Kam</label>
+              <label><input type="checkbox" name="training-day" value="5" /> Jum</label>
+              <label><input type="checkbox" name="training-day" value="6" /> Sab</label>
+              <label><input type="checkbox" name="training-day" value="0" /> Min</label>
+            </div>
+            <div class="form-group">
+              <label for="input-duration">Durasi per Sesi</label>
+              <select id="input-duration">
+                <option value="60">60 Menit</option>
+                <option value="90" selected>90 Menit</option>
+                <option value="120">120 Menit (Intensif)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="input-focus">Fokus Tambahan Pesilat (Opsional)</label>
+              <input type="text" id="input-focus" placeholder="Contoh: Perkuat tendangan sabit & napas ronde 3" />
+            </div>
+
+            <div class="form-group">
+              <label for="input-program-files">Upload Foto / Dokumen Kejuaraan (Opsional)</label>
+              <label class="upload-box" for="input-program-files">
+                <span>📎 Pilih Foto Poster, Surat Edaran, atau Foto Atlet</span>
+                <input type="file" id="input-program-files" accept="image/*,.pdf,.doc,.docx,.txt" multiple hidden />
+              </label>
+              <div id="program-files-preview" class="uploaded-files-list"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">
+              ⚡ Buat & Jadwalkan Program
+            </button>
+          </form>
+
+          <!-- Pengukur Berat & Tinggi Badan (Kelas Tanding IPSI) -->
+          <div class="sub-panel-divider"></div>
+          <div class="card-header" style="margin-bottom:0.75rem;">
+            <h2>⚖️ Ukur Kelas Tanding IPSI</h2>
+            <span class="badge badge-crimson">BB & TB</span>
+          </div>
+          <div class="form-stack">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="calc-gender">Kategori</label>
+                <select id="calc-gender">
+                  <option value="putra">Putra</option>
+                  <option value="putri">Putri</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="calc-age-group">Usia</label>
+                <select id="calc-age-group">
+                  <option value="dewasa" selected>Dewasa (17-35 th)</option>
+                  <option value="remaja">Remaja (14-17 th)</option>
+                  <option value="praremaja">Pra-Remaja (12-14 th)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="calc-weight">Berat Badan (kg)</label>
+                <input type="number" id="calc-weight" min="25" max="150" step="0.5" placeholder="60" value="60" />
+              </div>
+              <div class="form-group">
+                <label for="calc-height">Tinggi Badan (cm)</label>
+                <input type="number" id="calc-height" min="110" max="220" step="1" placeholder="170" value="170" />
+              </div>
+            </div>
+            <button type="button" id="btn-calc-class" class="btn btn-ghost btn-full btn-sm">
+              📏 Cek Kelas Tanding & IMT
+            </button>
+            <div id="calc-result-box" class="calc-result-box"></div>
+          </div>
+
+          <!-- Notifikasi Pengingat Latihan -->
+          <div class="sub-panel-divider"></div>
+          <div class="card-header" style="margin-bottom:0.75rem;">
+            <h2>🔔 Pengingat Latihan</h2>
+            <span id="reminder-status-badge" class="badge badge-gold">Nonaktif</span>
+          </div>
+          <div class="form-stack">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reminder-time">Jam Pengingat</label>
+                <input type="time" id="reminder-time" value="16:00" />
+                <small class="form-help">Pengingat muncul pada hari latihan yang masih memiliki sesi belum selesai.</small>
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <button type="button" id="btn-toggle-reminder" class="btn btn-primary btn-sm" style="height:39px;">
+                  Aktifkan
+                </button>
+              </div>
+            </div>
+            <button type="button" id="btn-test-reminder" class="btn btn-ghost btn-sm btn-full">
+              📣 Tes Notifikasi Sekarang
+            </button>
+          </div>
+        </aside>
+
+        <!-- Hasil Jadwal & Periodisasi -->
+        <div class="schedule-area">
+          <!-- Periodisasi Timeline -->
+          <div class="card">
+            <div class="card-header">
+              <h2>📊 Fase Persiapan Lomba</h2>
+              <span class="badge badge-crimson" id="active-phase-badge">Latihan Rutin</span>
+            </div>
+            <p id="phase-hint" class="card-sub phase-hint" hidden>Belum ada tanggal lomba. Jadwal latihan tetap aktif; isi tanggal pertandingan jika sudah ditentukan.</p>
+            <div id="periodization-bar" class="periodization-grid"></div>
+          </div>
+
+          <!-- Jadwal Mingguan Interaktif -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>📅 Jadwal Latihan Mingguan</h2>
+                <p class="card-sub" id="schedule-subtitle">Centang sesi yang sudah selesai untuk melacak progres.</p>
+              </div>
+              <div class="week-controls">
+                <button type="button" id="btn-week-previous" class="btn btn-ghost btn-sm" aria-label="Minggu sebelumnya">‹</button>
+                <strong id="schedule-week-label"></strong>
+                <button type="button" id="btn-week-next" class="btn btn-ghost btn-sm" aria-label="Minggu berikutnya">›</button>
+                <button type="button" id="btn-week-current" class="btn btn-ghost btn-sm">Minggu ini</button>
+                <button type="button" id="btn-reset-progress" class="btn btn-ghost btn-sm">Reset Progres Minggu Tampil</button>
+              </div>
+            </div>
+            <div id="schedule-list" class="weekly-calendar"></div>
+            <div class="sub-panel-divider"></div>
+            <details id="custom-session-panel" class="custom-session-panel">
+              <summary>Tambah atau kelola sesi latihan</summary>
+              <form id="custom-session-form" class="custom-session-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="custom-session-title">Nama Sesi</label>
+                    <input id="custom-session-title" type="text" required maxlength="80" placeholder="Contoh: Latihan teknik tendangan" />
+                  </div>
+                  <div class="form-group">
+                    <label for="custom-session-date">Tanggal</label>
+                    <input id="custom-session-date" type="date" required />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="custom-session-duration">Durasi</label>
+                    <select id="custom-session-duration">
+                      <option value="30">30 menit</option>
+                      <option value="45">45 menit</option>
+                      <option value="60" selected>60 menit</option>
+                      <option value="90">90 menit</option>
+                      <option value="120">120 menit</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="custom-session-type">Jenis Latihan</label>
+                    <input id="custom-session-type" type="text" maxlength="40" placeholder="Teknik, fisik, pemulihan..." />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="custom-session-drills">Catatan / Rincian Latihan (Opsional)</label>
+                  <textarea id="custom-session-drills" rows="3" placeholder="Satu kegiatan per baris"></textarea>
+                </div>
+                <div class="custom-session-form-actions">
+                  <button type="submit" id="btn-save-custom-session" class="btn btn-primary btn-sm">Tambah Sesi</button>
+                  <button type="button" id="btn-cancel-custom-session" class="btn btn-ghost btn-sm hidden">Batal Ubah</button>
+                </div>
+              </form>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 5 KATEGORI IPSI -->
+    <section id="tab-categories" class="tab-panel">
+      <div class="section-head">
+        <h2>⚔️ Spesialisasi 5 Kategori Pertandingan IPSI</h2>
+        <p>Pilih kategori untuk melihat standar penilaian, fokus teknik, dan klik "Terapkan ke Jadwal" untuk langsung menyusun programnya.</p>
+      </div>
+      <div class="cat-pills" id="cat-pills"></div>
+      <div id="category-detail-view" class="card category-detail-card"></div>
+    </section>
+
+    <!-- TAB 3: PELATIH AI SILAT -->
+    <section id="tab-ai-coach" class="tab-panel">
+      <div class="ai-layout">
+        <div class="card ai-sidebar">
+          <div class="card-header">
+            <h2>🧠 Pendekar AI</h2>
+            <button type="button" id="btn-voice-toggle" class="btn btn-sm voice-toggle-btn active" title="Nyalakan/Matikan Suara AI Bahasa Indonesia">
+              🔊 Voice: ON
+            </button>
+          </div>
+
+          <!-- Wajah Interaktif Pendekar AI -->
+          <div class="ai-face-wrapper" id="ai-face-wrapper">
+            <div class="ai-face-ring">
+              <svg id="ai-face-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Wajah Interaktif Pendekar AI">
+                <circle cx="60" cy="60" r="56" fill="#1b2130" stroke="#f59e0b" stroke-width="2.5" />
+                <!-- Iket Kepala Pendekar Nusantara -->
+                <path d="M18 44 Q60 20 102 44 L98 30 Q60 10 22 30 Z" fill="#b91c1c" stroke="#fbbf24" stroke-width="1.5" />
+                <circle cx="60" cy="27" r="4.5" fill="#fbbf24" />
+                <!-- Wajah -->
+                <path d="M28 48 Q28 92 60 96 Q92 92 92 48 Q60 38 28 48 Z" fill="#e2b48a" />
+                <!-- Alis tegas -->
+                <path d="M38 56 Q45 52 52 55" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                <path d="M68 55 Q75 52 82 56" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round" fill="none" />
+                <!-- Mata -->
+                <g class="ai-eyes">
+                  <ellipse cx="45" cy="63" rx="4.2" ry="4.5" fill="#0f172a" />
+                  <circle cx="46.2" cy="61.5" r="1.4" fill="#fff" />
+                  <ellipse cx="75" cy="63" rx="4.2" ry="4.5" fill="#0f172a" />
+                  <circle cx="76.2" cy="61.5" r="1.4" fill="#fff" />
+                </g>
+                <!-- Mulut (animasi saat berbicara) -->
+                <ellipse id="ai-mouth" cx="60" cy="80" rx="8" ry="2.5" fill="#7f1d1d" />
+              </svg>
+            </div>
+            <div class="ai-face-status" id="ai-face-status">Siap Mendengar & Membantu</div>
+          </div>
+
+          <p class="ai-intro">
+            Asisten kepelatihan yang mengenal profil Anda, memahami peraturan IPSI, periodisasi fisik, hingga strategi gelanggang.
+          </p>
+          <div class="ai-context-box" id="ai-context-box">
+            <strong>Konteks Aktif:</strong>
+            <div id="ai-context-text">Tanding • Dewasa</div>
+          </div>
+          <div class="quick-prompts-label">Pertanyaan Cepat:</div>
+          <div class="quick-prompts" id="quick-prompts"></div>
+
+          <div class="ai-settings-box">
+            <label for="gemini-api-key">Opsional: Gemini API Key (untuk mode LLM live)</label>
+            <input type="password" id="gemini-api-key" placeholder="Kosongkan untuk mode Silat AI lokal" />
+            <small>Tanpa API key, Pendekar AI tetap berjalan penuh secara lokal dengan basis pengetahuan IPSI.</small>
+          </div>
+          <button type="button" id="btn-new-chat" class="btn btn-primary btn-full btn-sm" style="margin-top:0.75rem;">
+            ✨ Mulai Percakapan Baru
+          </button>
+          <button type="button" id="btn-open-chat-history" class="btn btn-ghost btn-full btn-sm" style="margin-top:0.5rem;">
+            📜 Riwayat Chat (0)
+          </button>
+        </div>
+
+        <div class="card ai-chat-card">
+          <div class="chat-messages" id="chat-messages" aria-live="polite"></div>
+          <div id="ai-attachment-preview" class="ai-attachment-preview hidden"></div>
+          <form id="chat-form" class="chat-input-bar">
+            <label class="btn btn-ghost btn-attach" for="ai-file-input" title="Upload Foto Teknik / File Latihan">
+              📎
+              <input type="file" id="ai-file-input" accept="image/*,.pdf,.txt,.csv" hidden />
+            </label>
+            <button type="button" id="btn-mic-input" class="btn btn-ghost btn-attach" title="Bicara ke Pendekar AI (Bahasa Indonesia)">
+              🎙️
+            </button>
+            <input
+              type="text"
+              id="chat-input"
+              placeholder="Tanya tentang aturan IPSI, drill Tanding, atau upload foto teknik untuk dianalisis..."
+              autocomplete="off"
+            />
+            <button type="submit" class="btn btn-primary">Kirim</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TOKOH INSPIRASI -->
+    <section id="tab-legends" class="tab-panel">
+      <div class="section-head legends-head">
+        <div>
+          <h2>🏆 Tokoh & Pesilat Inspiratif Indonesia</h2>
+          <p>Pelajari dedikasi, prestasi, dan karakter juara dari para pendekar putra maupun putri kebanggaan Nusantara.</p>
+        </div>
+        <div class="filter-group" id="legend-filters">
+          <button class="filter-btn active" data-filter="all">Semua</button>
+          <button class="filter-btn" data-filter="putra">Pesilat Putra</button>
+          <button class="filter-btn" data-filter="putri">Pesilat Putri</button>
+          <button class="filter-btn" data-filter="tanding">Tanding</button>
+          <button class="filter-btn" data-filter="seni">Seni</button>
+        </div>
+      </div>
+      <div id="legends-grid" class="legends-grid"></div>
+    </section>
+
+    <!-- TAB 5: SEJARAH & PERGURUAN IPSI -->
+    <section id="tab-ipsi" class="tab-panel">
+      <div class="section-head">
+        <h2>🏛️ Sejarah Berdirinya IPSI & Direktori Perguruan</h2>
+        <p>Mengenal lahirnya Ikatan Pencak Silat Indonesia (18 Mei 1948), perguruan historis pendiri, serta perguruan besar hingga daerah di Nusantara.</p>
+      </div>
+
+      <!-- Sejarah IPSI -->
+      <div id="ipsi-history-container" class="ipsi-history-grid"></div>
+
+      <!-- Direktori Perguruan -->
+      <div class="card" style="margin-top: 1.5rem;">
+        <div class="card-header perguruan-header">
+          <div>
+            <h2>🥋 Direktori Perguruan Pencak Silat Indonesia</h2>
+            <p class="card-sub">Mencakup organisasi IPSI, 10 Perguruan Historis, Perguruan Besar Nasional, serta Perguruan Tradisional/Daerah (Anda juga bisa menambahkan perguruan lokal Anda).</p>
+          </div>
+          <button id="btn-toggle-add-perguruan" class="btn btn-ghost btn-sm">+ Tambah Perguruan Lokal</button>
+        </div>
+
+        <form id="add-perguruan-form" class="add-perguruan-form hidden">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-perguruan-name">Nama Perguruan</label>
+              <input type="text" id="new-perguruan-name" placeholder="Contoh: PS Macan Kumbang" required />
+            </div>
+            <div class="form-group">
+              <label for="new-perguruan-origin">Daerah Asal / Tahun</label>
+              <input type="text" id="new-perguruan-origin" placeholder="Contoh: Garut, Jawa Barat (1985)" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="new-perguruan-scale">Skala / Kategori</label>
+              <select id="new-perguruan-scale">
+                <option value="daerah">Perguruan Daerah / Lokal</option>
+                <option value="nasional">Perguruan Besar Nasional</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="new-perguruan-founder">Pendiri / Tokoh</label>
+              <input type="text" id="new-perguruan-founder" placeholder="Nama pendiri perguruan" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="new-perguruan-desc">Ciri Khas / Keterangan</label>
+            <input type="text" id="new-perguruan-desc" placeholder="Aliran gerak, senjata khas, atau fokus pembinaan" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Simpan ke Direktori</button>
+        </form>
+
+        <div class="perguruan-controls">
+          <input type="text" id="perguruan-search" class="search-input" placeholder="🔍 Cari nama perguruan, pendiri, atau daerah asal..." />
+          <div class="filter-group" id="perguruan-filters">
+            <button class="filter-btn active" data-scale="all">Semua</button>
+            <button class="filter-btn" data-scale="organisasi">Organisasi IPSI</button>
+            <button class="filter-btn" data-scale="historis">10 Perguruan Historis</button>
+            <button class="filter-btn" data-scale="nasional">Perguruan Besar Nasional</button>
+            <button class="filter-btn" data-scale="daerah">Perguruan Daerah / Tradisional</button>
+          </div>
+        </div>
+
+        <div id="perguruan-grid" class="perguruan-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Detail Tokoh -->
+  <div id="legend-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Tutup">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Profil & Username Pesilat -->
+  <div id="profile-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="profile-modal-close" aria-label="Tutup">✕</button>
+      <h2 id="profile-modal-title" style="font-family:'Cinzel',serif; color:#fff; margin-bottom:0.4rem;">👤 Profil & Username Pesilat</h2>
+      <p style="color:var(--text-muted); font-size:0.85rem; margin-bottom:1.1rem;">Atur nama panggilan agar Pendekar AI dapat mengenali dan menyapa Anda secara personal.</p>
+      <form id="profile-form" class="form-stack">
+        <div class="form-group">
+          <label for="profile-username">Username / Nama Pesilat</label>
+          <input type="text" id="profile-username" placeholder="Contoh: Raka Pratama" required />
+        </div>
+        <div class="form-group">
+          <label for="profile-perguruan">Asal Perguruan / Kontingen (Opsional)</label>
+          <input type="text" id="profile-perguruan" placeholder="Contoh: PSHT Cabang Jakarta Selatan" />
+        </div>
+        <div class="form-group">
+          <label for="profile-avatar-input">Foto Profil Pesilat (Opsional)</label>
+          <label class="upload-box" for="profile-avatar-input">
+            <span>📷 Pilih Foto Profil Anda</span>
+            <input type="file" id="profile-avatar-input" accept="image/*" hidden />
+          </label>
+          <div id="profile-avatar-preview" style="margin-top:0.5rem;"></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">💾 Simpan Profil</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifikasi Pengingat -->
+  <div id="reminder-toast" class="reminder-toast hidden" role="alert">
+    <div>
+      <strong>🔔 Waktunya Latihan Pencak Silat!</strong>
+      <div id="reminder-toast-text" style="font-size:0.82rem; color:#e2e8f0;">Jangan lupa pemanasan dan selesaikan sesi hari ini.</div>
+    </div>
+    <button type="button" id="btn-close-toast" class="btn btn-ghost btn-sm">Tutup</button>
+  </div>
+
+  <!-- Modal Riwayat Percakapan AI -->
+  <div id="chat-history-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="history-modal-title">
+    <div class="modal-card">
+      <button class="modal-close" id="history-modal-close" aria-label="Tutup">✕</button>
+      <h2 id="history-modal-title" style="font-family:'Cinzel',serif; color:#fff; margin-bottom:0.35rem;">📜 Riwayat Chat Pendekar AI</h2>
+      <p style="color:var(--text-muted); font-size:0.84rem; margin-bottom:1rem;">Percakapan tersimpan di perangkat ini dan dapat dibuka kembali atau dihapus. Riwayat yang tersimpan juga menjadi memori konteks AI.</p>
+      <button type="button" id="btn-delete-all-chat-history" class="btn btn-ghost btn-sm history-clear-btn">Hapus Semua Riwayat</button>
+      <div id="history-archive-list" class="history-archive-list"></div>
+    </div>
+  </div>
+
+  <script src="assets.js"></script>
+  <script src="data.js"></script>
+  <script src="ai-coach.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
