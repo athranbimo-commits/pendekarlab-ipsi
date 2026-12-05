@@ -77,7 +77,7 @@
           try {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
           } catch (error) {
-            console.warn('PendekarLab tidak dapat menghapus API key tersimpan dari penyimpanan lokal.', error);
+            console.warn('PendekarLab tidak dapat menghapus API key lama dari penyimpanan lokal.', error);
           }
         }
         return saved;
@@ -721,7 +721,7 @@
 
     let reply;
     try {
-      reply = normalizeChatText(await window.SilatAICoach.getReply(text, getContextForAI(), att));
+      reply = normalizeChatText(await window.SilatAICoach.getReply(text, getContextForAI(), '', att));
     } catch (error) {
       console.error('Pendekar AI gagal membuat jawaban:', error);
       reply = 'Maaf, jawaban belum berhasil dibuat. Periksa pesan atau lampiran, lalu coba lagi.';

@@ -1,6 +1,8 @@
 // Pelatih AI Pencak Silat (Pendekar AI) — Peka Konteks IPSI & Periodisasi
 
 window.SilatAICoach = {
+  geminiProxyUrl: '',
+
   quickPrompts: [
     'Bagaimana aturan poin Tanding IPSI terbaru?',
     'Tips jaga stamina agar kuat sampai menit ke-3 Seni Tunggal/Beregu',
@@ -10,8 +12,55 @@ window.SilatAICoach = {
     'Tips koreografi Solo Kreatif & Seni Ganda agar memukau juri'
   ],
 
-  async getReply(userText, context, attachment) {
+  async getReply(userText, context, accessCode, attachment) {
+    if (accessCode && accessCode.trim()) {
+      if (!this.geminiProxyUrl) {
+        throw new Error('URL Cloudflare Worker belum dikonfigurasi.');
+      }
+      return this.callGeminiProxy(userText, context, accessCode.trim(), attachment);
+    }
     return this.generateLocalSilatReply(userText, context, attachment);
+  },
+
+  async callGeminiProxy(userText, context, accessCode, attachment) {
+    const requestBody = {
+      text: userText,
+      context,
+      attachment: attachment ? {
+        name: attachment.name,
+        mimeType: attachment.mimeType,
+        base64: attachment.base64,
+        textSnippet: attachment.textSnippet
+      } : null
+    };
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 25000);
+    try {
+      const response = await fetch(this.geminiProxyUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${accessCode}`
+        },
+        signal: controller.signal,
+        body: JSON.stringify(requestBody)
+      });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) {
+        throw new Error(data && data.error ? data.error : `Layanan AI gagal (HTTP ${response.status}).`);
+      }
+      if (!data || typeof data.text !== 'string' || !data.text.trim()) {
+        throw new Error('Layanan AI tidak mengembalikan jawaban teks.');
+      }
+      return data.text;
+    } catch (error) {
+      if (error && error.name === 'AbortError') {
+        throw new Error('Permintaan AI melewati batas waktu 25 detik.');
+      }
+      throw error;
+    } finally {
+      clearTimeout(timeoutId);
+    }
   },
 
   generateLocalSilatReply(rawInput, ctx, attachment) {

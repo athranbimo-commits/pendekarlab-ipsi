@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pendekarlab-ipsi-v17';
+const CACHE_NAME = 'pendekarlab-ipsi-v23';
 const ASSETS = [
   './',
   './index.html',

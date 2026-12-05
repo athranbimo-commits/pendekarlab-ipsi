@@ -197,9 +197,12 @@
               ⚡ Buat & Jadwalkan Program
             </button>
           </form>
+        </aside>
 
-          <!-- Pengukur Berat & Tinggi Badan (Kelas Tanding IPSI) -->
-          <div class="sub-panel-divider"></div>
+        <div class="planner-main-column">
+        <div class="planner-tools">
+          <section class="card planner-tool-card">
+            <!-- Pengukur Berat & Tinggi Badan (Kelas Tanding IPSI) -->
           <div class="card-header" style="margin-bottom:0.75rem;">
             <h2>⚖️ Ukur Kelas Tanding IPSI</h2>
             <span class="badge badge-crimson">BB & TB</span>
@@ -237,9 +240,10 @@
             </button>
             <div id="calc-result-box" class="calc-result-box"></div>
           </div>
+          </section>
 
-          <!-- Notifikasi Pengingat Latihan -->
-          <div class="sub-panel-divider"></div>
+          <section class="card planner-tool-card">
+            <!-- Notifikasi Pengingat Latihan -->
           <div class="card-header" style="margin-bottom:0.75rem;">
             <h2>🔔 Pengingat Latihan</h2>
             <span id="reminder-status-badge" class="badge badge-gold">Nonaktif</span>
@@ -261,7 +265,8 @@
               📣 Tes Notifikasi Sekarang
             </button>
           </div>
-        </aside>
+          </section>
+        </div>
 
         <!-- Hasil Jadwal & Periodisasi -->
         <div class="schedule-area">
@@ -333,6 +338,7 @@
             </details>
           </div>
         </div>
+        </div>
       </div>
     </section>
 
@@ -394,7 +400,6 @@
           <div class="quick-prompts-label">Pertanyaan Cepat:</div>
           <div class="quick-prompts" id="quick-prompts"></div>
 
-          <p class="ai-local-mode-note">Mode AI lokal aktif; pesan tidak dikirim ke API Gemini.</p>
           <button type="button" id="btn-new-chat" class="btn btn-primary btn-full btn-sm" style="margin-top:0.75rem;">
             ✨ Mulai Percakapan Baru
           </button>
