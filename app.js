@@ -35,6 +35,7 @@
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
       if (saved && saved.config) {
+        const hadApiKey = Object.prototype.hasOwnProperty.call(saved, 'apiKey');
         if (saved.config.eventName === 'Kejurnas Pencak Silat IPSI') {
           saved.config.eventName = '';
           saved.config.eventDate = '';
@@ -48,7 +49,6 @@
         if (!Array.isArray(saved.completedIds)) saved.completedIds = [];
         if (!saved.programFiles) saved.programFiles = [];
         if (!saved.customPerguruan) saved.customPerguruan = [];
-        if (saved.apiKey === undefined) saved.apiKey = '';
         if (!saved.profile) saved.profile = { username: 'Pendekar', perguruan: '', avatarDataUrl: '' };
         if (saved.voiceEnabled === undefined) saved.voiceEnabled = true;
         if (!saved.reminder) saved.reminder = { enabled: false, time: '16:00', lastFiredDate: '' };
@@ -72,6 +72,14 @@
           saved.activeChatId = saved.chatConversations[0]?.id || '';
         }
         delete saved.chatHistory;
+        delete saved.apiKey;
+        if (hadApiKey) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (error) {
+            console.warn('PendekarLab tidak dapat menghapus API key tersimpan dari penyimpanan lokal.', error);
+          }
+        }
         return saved;
       }
     } catch (_) {}
@@ -102,7 +110,6 @@
       programFiles: [],
       customSessions: [],
       customPerguruan: [],
-      apiKey: '',
       completedIds: [],
       chatConversations: [],
       activeChatId: ''
@@ -476,13 +483,6 @@
   }
 
   function initAICoach() {
-    const keyInput = document.getElementById('gemini-api-key');
-    keyInput.value = state.apiKey || '';
-    keyInput.addEventListener('input', () => {
-      state.apiKey = keyInput.value.trim();
-      saveState();
-    });
-
     updateVoiceUI();
     document.getElementById('btn-voice-toggle').addEventListener('click', () => {
       state.voiceEnabled = !state.voiceEnabled;
@@ -719,13 +719,12 @@
     box.appendChild(typingEl);
     box.scrollTop = box.scrollHeight;
 
-    const apiKey = document.getElementById('gemini-api-key').value;
     let reply;
     try {
-      reply = normalizeChatText(await window.SilatAICoach.getReply(text, getContextForAI(), apiKey, att));
+      reply = normalizeChatText(await window.SilatAICoach.getReply(text, getContextForAI(), att));
     } catch (error) {
       console.error('Pendekar AI gagal membuat jawaban:', error);
-      reply = 'Maaf, jawaban belum berhasil dibuat. Periksa koneksi atau API key, lalu coba lagi.';
+      reply = 'Maaf, jawaban belum berhasil dibuat. Periksa pesan atau lampiran, lalu coba lagi.';
     }
     conversation.messages.push({ sender: 'ai', text: reply });
     if (conversation.messages.length > 40) conversation.messages = conversation.messages.slice(-40);

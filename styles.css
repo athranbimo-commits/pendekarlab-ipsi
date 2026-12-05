@@ -911,31 +911,11 @@ body {
   background: rgba(245, 158, 11, 0.1);
 }
 
-.ai-settings-box {
+.ai-local-mode-note {
   border-top: 1px solid var(--border-subtle);
+  margin: 0;
   padding-top: 0.9rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.ai-settings-box label {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--text-muted);
-}
-
-.ai-settings-box input {
-  padding: 0.5rem 0.7rem;
-  background: var(--bg-obsidian);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 8px;
-  color: var(--text-main);
-  font-size: 0.82rem;
-}
-
-.ai-settings-box small {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--text-muted);
 }
 
@@ -1206,7 +1186,7 @@ body {
   .ai-sidebar > .ai-context-box,
   .ai-sidebar > .quick-prompts-label,
   .ai-sidebar > .quick-prompts,
-  .ai-sidebar > .ai-settings-box,
+  .ai-sidebar > .ai-local-mode-note,
   .ai-sidebar > #btn-new-chat,
   .ai-sidebar > #btn-open-chat-history {
     margin: 0;
@@ -1217,7 +1197,7 @@ body {
   .ai-sidebar > .ai-context-box,
   .ai-sidebar > .quick-prompts-label,
   .ai-sidebar > .quick-prompts,
-  .ai-sidebar > .ai-settings-box {
+  .ai-sidebar > .ai-local-mode-note {
     grid-column: 1 / -1;
   }
 
